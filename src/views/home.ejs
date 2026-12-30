@@ -1,0 +1,150 @@
+
+<%
+  const currentPerson =
+    typeof person !== "undefined" && person ? person : {};
+
+  const groupList =
+    typeof groups !== "undefined" && groups ? groups : [];
+%>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | Tentmaker Open</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+  <div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <a href="/" class="brand">
+        <span class="brand-icon">T</span>
+        <span>Tentmaker Open</span>
+      </a>
+
+      <p class="menu-heading">MENU</p>
+
+      <nav class="navigation">
+        <a href="/" class="nav-link active">⌂ Dashboard</a>
+        <a href="/groups" class="nav-link">▦ My Groups</a>
+        <a href="/history" class="nav-link">◷ My History</a>
+        <a href="/people" class="nav-link">♙ People</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <p>Community Platform</p>
+        <small>Tentmaker Open · Capstone 2</small>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main-content">
+
+      <header class="topbar">
+        <div>
+          <h2>Dashboard</h2>
+          <p>Welcome to your community space.</p>
+        </div>
+
+        <div class="profile">
+          <span class="avatar">
+            <%= (currentPerson.name || "M").charAt(0).toUpperCase() %>
+          </span>
+          <span>
+            <strong><%= currentPerson.name || "Member" %></strong>
+            <small>Community member</small>
+          </span>
+        </div>
+      </header>
+
+      <section class="welcome-section">
+        <h1>Welcome back, <%= currentPerson.name || "Member" %>!</h1>
+        <p>Stay connected with your groups and community.</p>
+      </section>
+
+      <!-- Summary cards -->
+      <section class="summary-grid">
+        <article class="summary-card">
+          <div class="card-icon blue">♙</div>
+          <p>My Groups</p>
+          <h2><%= groupList.length %></h2>
+        </article>
+
+        <article class="summary-card">
+          <div class="card-icon green">▤</div>
+          <p>Community</p>
+          <h2>Groups & Posts</h2>
+        </article>
+      </section>
+
+      <!-- Groups -->
+      <section class="content-section">
+        <div class="section-heading">
+          <div>
+            <h2>My Groups</h2>
+            <p>Groups you are currently part of.</p>
+          </div>
+
+          <a href="/groups" class="view-link">View all groups →</a>
+        </div>
+
+        <div class="group-grid">
+          <% if (groupList.length > 0) { %>
+
+            <% groupList.forEach(group => { %>
+              <article class="group-card">
+                <div class="group-icon">▦</div>
+
+                <h3><%= group.name %></h3>
+
+                <p>
+                  <%= group.description || "Community group" %>
+                </p>
+
+                <div class="group-details">
+                  <span>
+                    <%= group.member_count || 0 %> members
+                  </span>
+                  <a href="/groups">Open group →</a>
+                </div>
+              </article>
+            <% }); %>
+
+          <% } else { %>
+
+            <div class="empty-state">
+              <h3>No groups yet</h3>
+              <p>Your groups will appear here when you join one.</p>
+            </div>
+
+          <% } %>
+        </div>
+      </section>
+
+      <!-- Recent activity -->
+      <section class="content-section activity-section">
+        <div class="section-heading">
+          <div>
+            <h2>Recent Activity</h2>
+            <p>Updates from your community.</p>
+          </div>
+        </div>
+
+        <div class="empty-state">
+          <h3>Nothing to show yet</h3>
+          <p>Recent group posts and announcements will appear here.</p>
+        </div>
+      </section>
+
+      <footer class="footer">
+        Tentmaker Open · Building community together
+      </footer>
+
+    </main>
+  </div>
+</body>
+</html>
