@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discussion Board | Tentmaker Open</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+  <div class="dashboard">
+    <%- include("partials/sidebar", { activePage: "discussion" }) %>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h2>Discussion Board</h2>
+          <p>Questions, reflections, and updates from your groups.</p>
+        </div>
+        <div class="profile">
+          <span class="avatar">M</span>
+          <span><strong>Member</strong><small>Community member</small></span>
+        </div>
+      </header>
+
+      <section class="page-intro">
+        <p class="eyebrow">COMMUNITY CONVERSATION</p>
+        <h1>Make room for good conversation</h1>
+        <p>Read what people are sharing and find a conversation to join.</p>
+      </section>
+
+      <section class="discussion-list" aria-label="Recent discussions">
+        <% discussions.forEach(discussion => { %>
+          <article class="discussion-card">
+            <div class="discussion-avatar"><%= discussion.author.charAt(0).toUpperCase() %></div>
+            <div class="discussion-content">
+              <div class="discussion-heading">
+                <div>
+                  <h2><%= discussion.title %></h2>
+                  <p class="discussion-byline"><strong><%= discussion.author %></strong> · <%= discussion.group %> · <%= discussion.time %></p>
+                </div>
+                <span class="group-category"><%= discussion.category %></span>
+              </div>
+              <p class="discussion-excerpt"><%= discussion.body %></p>
+              <div class="discussion-footer">
+                <span>♡ <%= discussion.likes %> thoughtful responses</span>
+                <span>▤ <%= discussion.replies %> replies</span>
+              </div>
+            </div>
+          </article>
+        <% }); %>
+      </section>
+
+      <p class="demo-notice">Discussion preview: posts and replies are sample content and are not saved.</p>
+      <footer class="footer">Tentmaker Open · Building community together</footer>
+    </main>
+  </div>
+</body>
+</html>

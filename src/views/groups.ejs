@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Groups | Tentmaker Open</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+  <div class="dashboard">
+    <%- include("partials/sidebar", { activePage: "groups" }) %>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h2>My Groups</h2>
+          <p>Find your community and stay connected.</p>
+        </div>
+        <div class="profile">
+          <span class="avatar">M</span>
+          <span><strong>Member</strong><small>Community member</small></span>
+        </div>
+      </header>
+
+      <section class="page-intro">
+        <p class="eyebrow">YOUR COMMUNITY</p>
+        <h1>Groups to grow together</h1>
+        <p>See what each group is about, when it meets, and who is part of it.</p>
+      </section>
+
+      <section class="group-grid" aria-label="Community groups">
+        <% groups.forEach(group => { %>
+          <article class="group-card">
+            <div class="group-icon">▦</div>
+            <span class="group-category"><%= group.category %></span>
+            <h2><%= group.name %></h2>
+            <p><%= group.description %></p>
+            <div class="group-meta">
+              <span>◷ <%= group.meeting %></span>
+              <span>♙ <%= group.member_count %> members</span>
+            </div>
+            <a class="button button-outline" href="/roster">View group roster</a>
+          </article>
+        <% }); %>
+      </section>
+
+      <footer class="footer">Tentmaker Open · Building community together</footer>
+    </main>
+  </div>
+</body>
+</html>

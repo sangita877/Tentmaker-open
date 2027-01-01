@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Group Roster | Tentmaker Open</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+  <div class="dashboard">
+    <%- include("partials/sidebar", { activePage: "roster" }) %>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h2>Group Roster</h2>
+          <p>Get to know the people in your community.</p>
+        </div>
+        <div class="profile">
+          <span class="avatar">M</span>
+          <span><strong>Member</strong><small>Community member</small></span>
+        </div>
+      </header>
+
+      <section class="page-intro roster-intro">
+        <p class="eyebrow">SMALL GROUP</p>
+        <h1><%= groupName %></h1>
+        <p>Meet the members who make this group a welcoming place to learn and connect.</p>
+      </section>
+
+      <section class="content-section">
+        <div class="section-heading">
+          <div>
+            <h2>Members</h2>
+            <p><%= members.length %> people in this group</p>
+          </div>
+          <a class="view-link" href="/groups">← Back to groups</a>
+        </div>
+
+        <div class="table-wrap">
+          <table class="roster-table">
+            <thead>
+              <tr>
+                <th scope="col">Member</th>
+                <th scope="col">Role</th>
+                <th scope="col">Joined</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% members.forEach(member => { %>
+                <tr>
+                  <td>
+                    <span class="member-cell">
+                      <span class="avatar"><%= member.name.charAt(0).toUpperCase() %></span>
+                      <span><strong><%= member.name %></strong><small><%= member.email %></small></span>
+                    </span>
+                  </td>
+                  <td><%= member.role %></td>
+                  <td><%= member.joined %></td>
+                  <td><span class="status-pill">Active</span></td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="footer">Tentmaker Open · Building community together</footer>
+    </main>
+  </div>
+</body>
+</html>

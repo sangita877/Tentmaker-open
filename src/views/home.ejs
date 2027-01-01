@@ -19,28 +19,7 @@
 <body>
   <div class="dashboard">
 
-    <!-- Sidebar -->
-    <aside class="sidebar">
-      <a href="/" class="brand">
-        <span class="brand-icon">T</span>
-        <span>Tentmaker Open</span>
-      </a>
-
-      <p class="menu-heading">MENU</p>
-
-      <nav class="navigation">
-        <a href="/" class="nav-link active">⌂ Dashboard</a>
-        <a href="/groups" class="nav-link">▦ My Groups</a>
-        <a href="/history" class="nav-link">◷ My History</a>
-        <a href="/people" class="nav-link">♙ People</a>
-        <a href="/admin" class="nav-link">⚙ Admin</a>
-      </nav>
-
-      <div class="sidebar-bottom">
-        <p>Community Platform</p>
-        <small>Tentmaker Open · Capstone 2</small>
-      </div>
-    </aside>
+    <%- include("partials/sidebar", { activePage: "home" }) %>
 
     <!-- Main content -->
     <main class="main-content">
